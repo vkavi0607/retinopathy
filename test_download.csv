@@ -1,0 +1,18 @@
+RetinalAI Analysis Data Export
+Export Date,2026-04-14 00:09:55
+
+Patient Information
+Name,Test Patient
+Patient ID,T001
+Age,45
+Gender,Male
+
+Analysis Results
+Diagnosis,No DR
+Confidence,90.00%
+
+Confidence Scores by Severity
+Mild,7.00%
+Moderate,2.00%
+No DR,90.00%
+Severe,1.00%
