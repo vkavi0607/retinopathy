@@ -1,0 +1,238 @@
+{% extends "components/base.html" %}
+
+{% block title %}RetinalAI - AI-Powered Diabetic Retinopathy Detection{% endblock %}
+
+{% block content %}
+<div class="relative overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-0 left-1/2 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="relative container mx-auto px-6 py-24 md:py-32">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <!-- Left Side - Content -->
+            <div class="animate-slide-in space-y-8">
+                <div>
+                    <span class="inline-block px-4 py-2 bg-gradient-to-r from-cyan-500/20 to-pink-500/20 rounded-full text-sm font-semibold text-cyan-400 border border-cyan-500/30 mb-4">
+                        🚀 AI-Powered Healthcare
+                    </span>
+                    <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-4">
+                        Detect Diabetic Retinopathy
+                        <span class="gradient-text">Instantly</span>
+                    </h1>
+                    <p class="text-xl text-slate-300 leading-relaxed max-w-lg">
+                        Advanced AI technology that analyzes retinal images to detect diabetic retinopathy with explainable results and high accuracy.
+                    </p>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="/upload" class="btn-primary inline-flex items-center justify-center gap-2 text-center">
+                        <span>Get Started</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </a>
+                    <a href="#features" class="btn-secondary inline-flex items-center justify-center gap-2">
+                        <span>Learn More</span>
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-700">
+                    <div class="animate-slide-in stagger-1">
+                        <div class="text-3xl font-bold gradient-text">95%</div>
+                        <div class="text-sm text-slate-400">Accuracy</div>
+                    </div>
+                    <div class="animate-slide-in stagger-2">
+                        <div class="text-3xl font-bold gradient-text">10K+</div>
+                        <div class="text-sm text-slate-400">Tests Done</div>
+                    </div>
+                    <div class="animate-slide-in stagger-3">
+                        <div class="text-3xl font-bold gradient-text">&lt;2s</div>
+                        <div class="text-sm text-slate-400">Detection Time</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Illustration -->
+            <div class="relative animate-float">
+                <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-pink-500/20 rounded-3xl blur-3xl"></div>
+                <div class="relative glass p-8 rounded-3xl h-96 flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-cyan-400 to-pink-400 rounded-full opacity-80 animate-pulse"></div>
+                        <div class="text-4xl font-bold gradient-text">Retinal</div>
+                        <div class="text-sm text-slate-400 mt-2">AI Analysis System</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features" class="relative container mx-auto px-6 py-24 space-y-16">
+        <div class="text-center space-y-4 mb-16">
+            <span class="inline-block px-4 py-2 bg-gradient-to-r from-cyan-500/20 to-pink-500/20 rounded-full text-sm font-semibold text-cyan-400 border border-cyan-500/30">
+                ✨ FEATURES
+            </span>
+            <h2 class="text-4xl md:text-5xl font-bold">
+                Powered by Advanced <span class="gradient-text">AI Technology</span>
+            </h2>
+            <p class="text-lg text-slate-300 max-w-2xl mx-auto">
+                Complete workflow for diabetic retinopathy detection with explainable results
+            </p>
+        </div>
+        
+        <!-- Feature Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Feature 1 -->
+            <div class="glass p-8 rounded-2xl group hover:border-cyan-500/50 transition-all duration-300 animate-slide-in stagger-1">
+                <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Smart Upload</h3>
+                <p class="text-slate-300">Drag & drop interface with automatic image quality validation</p>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="glass p-8 rounded-2xl group hover:border-cyan-500/50 transition-all duration-300 animate-slide-in stagger-2">
+                <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-pink-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">AI Detection</h3>
+                <p class="text-slate-300">MobileNetV3 deep learning model for accurate DR classification</p>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="glass p-8 rounded-2xl group hover:border-cyan-500/50 transition-all duration-300 animate-slide-in stagger-3">
+                <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Explainable AI</h3>
+                <p class="text-slate-300">Grad-CAM heatmaps show exactly where the model focuses</p>
+            </div>
+            
+            <!-- Feature 4 -->
+            <div class="glass p-8 rounded-2xl group hover:border-cyan-500/50 transition-all duration-300 animate-slide-in stagger-4">
+                <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Confidence Scores</h3>
+                <p class="text-slate-300">Get detailed confidence percentages for each severity level</p>
+            </div>
+            
+            <!-- Feature 5 -->
+            <div class="glass p-8 rounded-2xl group hover:border-cyan-500/50 transition-all duration-300 animate-slide-in stagger-1">
+                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Quality Check</h3>
+                <p class="text-slate-300">Automatic validation for image blur, brightness, and resolution</p>
+            </div>
+            
+            <!-- Feature 6 -->
+            <div class="glass p-8 rounded-2xl group hover:border-cyan-500/50 transition-all duration-300 animate-slide-in stagger-2">
+                <div class="w-12 h-12 bg-gradient-to-br from-indigo-400 to-indigo-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Download Results</h3>
+                <p class="text-slate-300">Export detailed reports and heatmaps as PDF</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How it Works -->
+    <section class="relative container mx-auto px-6 py-24">
+        <div class="text-center space-y-4 mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold">
+                How It <span class="gradient-text">Works</span>
+            </h2>
+            <p class="text-lg text-slate-300 max-w-2xl mx-auto">
+                Simple 4-step process to get your diabetic retinopathy analysis
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
+            <!-- Steps -->
+            {% for step, title, description in [
+                (1, 'Upload Image', 'Select and upload your retinal image'),
+                (2, 'AI Analysis', 'Our AI processes and analyzes the image'),
+                (3, 'Get Results', 'Receive diagnosis with confidence score'),
+                (4, 'Download', 'Export detailed report with heatmap')
+            ] %}
+            <div class="relative animate-slide-in" style="animation-delay: {{ loop.index * 0.1 }}s;">
+                <div class="glass p-6 rounded-2xl text-center h-full">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-pink-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-dark-bg">
+                        {{ step }}
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">{{ title }}</h3>
+                    <p class="text-slate-400 text-sm">{{ description }}</p>
+                </div>
+                
+                <!-- Arrow -->
+                {% if loop.index < 4 %}
+                <div class="hidden md:flex absolute top-1/2 -right-5 transform -translate-y-1/2">
+                    <svg class="w-8 h-8 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="relative container mx-auto px-6 py-24">
+        <div class="glass p-12 rounded-3xl text-center space-y-6 border border-cyan-500/30">
+            <h2 class="text-4xl font-bold">
+                Ready to Detect <span class="gradient-text">Retinopathy?</span>
+            </h2>
+            <p class="text-xl text-slate-300 max-w-2xl mx-auto">
+                Upload a retinal image now and get instant AI-powered analysis with explainable results.
+            </p>
+            <a href="/upload" class="btn-primary inline-flex items-center gap-2 text-lg px-8 py-4">
+                <span>Start Analysis</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+</div>
+
+<style>
+    @keyframes blob {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        33% { transform: translate(30px, -50px) scale(1.1); }
+        66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+    
+    .animate-blob {
+        animation: blob 7s infinite;
+    }
+    
+    .animation-delay-2000 {
+        animation-delay: 2s;
+    }
+    
+    .animation-delay-4000 {
+        animation-delay: 4s;
+    }
+</style>
+{% endblock %}

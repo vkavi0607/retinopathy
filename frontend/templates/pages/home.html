@@ -1,0 +1,54 @@
+{% extends "components/base.html" %}
+{% block title %}Dashboard - RetinalAI{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-6 py-12 animate-slide-in">
+    <div class="mb-10">
+        <h1 class="text-4xl font-black text-green-900">Welcome back, <span class="gradient-text">{{ username }}</span> 👋</h1>
+        <p class="text-green-600 mt-2">Ready to analyze a retinal image?</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <a href="/upload" class="card p-8 hover:border-green-400 hover:shadow-lg transition-all group text-left">
+            <div class="text-4xl mb-4">📤</div>
+            <h3 class="text-xl font-bold text-green-900 group-hover:text-green-600 transition">Upload Image</h3>
+            <p class="text-green-600 text-sm mt-2">Upload a retinal fundus image for AI analysis</p>
+        </a>
+        <a href="/history" class="card p-8 hover:border-green-400 hover:shadow-lg transition-all group text-left">
+            <div class="text-4xl mb-4">🕓</div>
+            <h3 class="text-xl font-bold text-green-900 group-hover:text-green-600 transition">Analysis History</h3>
+            <p class="text-green-600 text-sm mt-2">View your past retinal analysis results</p>
+        </a>
+        <a href="/about" class="card p-8 hover:border-green-400 hover:shadow-lg transition-all group text-left">
+            <div class="text-4xl mb-4">ℹ️</div>
+            <h3 class="text-xl font-bold text-green-900 group-hover:text-green-600 transition">About RetinalAI</h3>
+            <p class="text-green-600 text-sm mt-2">Learn about the technology and DR stages</p>
+        </a>
+    </div>
+
+    <div class="card p-8">
+        <h2 class="text-xl font-bold text-green-900 mb-5">📋 Quick Guide</h2>
+        <ol class="space-y-3 text-green-800 text-sm">
+            <li class="flex gap-3 items-start">
+                <span class="w-6 h-6 rounded-full gradient-green text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                Click <strong>Upload Image</strong> to select a retinal fundus photograph.
+            </li>
+            <li class="flex gap-3 items-start">
+                <span class="w-6 h-6 rounded-full gradient-green text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                Optionally fill in patient name, age, and gender for the report.
+            </li>
+            <li class="flex gap-3 items-start">
+                <span class="w-6 h-6 rounded-full gradient-green text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                Click <strong>Analyze</strong> — the AI processes the image in under 5 seconds.
+            </li>
+            <li class="flex gap-3 items-start">
+                <span class="w-6 h-6 rounded-full gradient-green text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
+                View the Grad-CAM heatmap, confidence scores, and clinical recommendations.
+            </li>
+            <li class="flex gap-3 items-start">
+                <span class="w-6 h-6 rounded-full gradient-green text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">5</span>
+                Download a <strong>PDF</strong> or <strong>CSV</strong> report for your records.
+            </li>
+        </ol>
+    </div>
+</div>
+{% endblock %}

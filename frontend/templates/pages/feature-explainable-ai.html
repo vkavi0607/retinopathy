@@ -1,0 +1,44 @@
+{% extends "components/base.html" %}
+{% block title %}Explainable AI - RetinalAI{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12 animate-slide-in">
+    <a href="/features" class="text-green-500 text-sm hover:underline mb-8 block">← Back to Features</a>
+    <div class="text-center mb-12">
+        <div class="text-7xl mb-4">🔥</div>
+        <h1 class="text-4xl font-black text-green-900 mb-3">Explainable AI</h1>
+        <p class="text-green-700 text-lg">Grad-CAM heatmaps reveal exactly what the AI sees in your retinal scan.</p>
+    </div>
+    <div class="space-y-6">
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-xl font-bold text-green-800 mb-4">What is Grad-CAM?</h2>
+            <p class="text-green-700 text-sm leading-relaxed">
+                <strong>Gradient-weighted Class Activation Mapping (Grad-CAM)</strong> is a technique that produces
+                visual explanations for deep learning model decisions. It uses the gradient of the predicted class
+                flowing into the final convolutional layer to highlight the regions most important for the prediction.
+            </p>
+            <div class="mt-6 p-5 card-soft rounded-xl">
+                <p class="text-green-800 text-sm font-medium mb-2">🔴 Red regions → High attention (most influential)</p>
+                <p class="text-green-800 text-sm font-medium mb-2">🟡 Yellow regions → Medium attention</p>
+                <p class="text-green-800 text-sm font-medium">🔵 Blue regions → Low attention (less influential)</p>
+            </div>
+        </div>
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-xl font-bold text-green-800 mb-4">Why It Matters Clinically</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                {% for title, desc in [
+                    ('Trust & Transparency','Clinicians can verify whether the AI is looking at the correct retinal features — not random noise or image artifacts.'),
+                    ('Educational Value','Medical students can learn which retinal features (hemorrhages, exudates, microaneurysms) drive each DR classification.'),
+                    ('Error Detection','If the heatmap highlights an irrelevant region, clinicians know to treat the result with caution.'),
+                    ('Research Insights','Researchers can use heatmaps to understand model behavior and identify areas for improvement.')
+                ] %}
+                <div class="card-soft p-5 rounded-xl">
+                    <h3 class="font-bold text-green-800 mb-2 text-sm">{{ title }}</h3>
+                    <p class="text-green-700 text-xs leading-relaxed">{{ desc }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="mt-10 text-center"><a href="/upload" class="btn-primary px-10 py-4">Generate a Heatmap →</a></div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "components/base.html" %}
+
+{% block title %}Error - RetinalAI{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-6 py-24 text-center">
+    <div class="glass p-12 rounded-2xl max-w-lg mx-auto space-y-6 border border-red-500/30 bg-red-500/10">
+        <div class="w-24 h-24 mx-auto bg-red-500/20 rounded-full flex items-center justify-center text-5xl">
+            ⚠️
+        </div>
+        <div>
+            <h1 class="text-4xl font-bold mb-2">Oops! Something went wrong</h1>
+            <p class="text-xl text-slate-300">{{ message }}</p>
+        </div>
+        <div class="border-t border-slate-700 pt-6">
+            <a href="/" class="btn-primary inline-flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2.83-2.83a1 1 0 011.41 0l2.83 2.83m0 0a1 1 0 001.41 0l2.83-2.83a1 1 0 011.41 0l2.83 2.83M9 11l-5 5m8-8l-5 5"></path>
+                </svg>
+                Go Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

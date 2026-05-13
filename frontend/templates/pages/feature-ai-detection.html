@@ -1,0 +1,56 @@
+{% extends "components/base.html" %}
+{% block title %}AI Detection - RetinalAI{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12 animate-slide-in">
+    <a href="/features" class="text-green-500 text-sm hover:underline mb-8 block">← Back to Features</a>
+    <div class="text-center mb-12">
+        <div class="text-7xl mb-4">🧠</div>
+        <h1 class="text-4xl font-black text-green-900 mb-3">AI Detection</h1>
+        <p class="text-green-700 text-lg">Deep learning-powered classification using MobileNetV3.</p>
+    </div>
+    <div class="space-y-6">
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-xl font-bold text-green-800 mb-4">Model Architecture</h2>
+            <p class="text-green-700 text-sm leading-relaxed mb-4">
+                RetinalAI uses <strong>MobileNetV3Small</strong> pre-trained on ImageNet as a feature extractor, fine-tuned
+                with a custom classification head for 4-class diabetic retinopathy detection.
+                The lightweight architecture ensures fast inference while maintaining clinical-grade accuracy.
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                {% for label, val in [('Architecture','MobileNetV3Small'),('Classes','4 DR Stages'),('Input','224×224 RGB'),('Output','Softmax Probs')] %}
+                <div class="card-soft p-4 rounded-xl">
+                    <div class="text-green-500 text-xs mb-1">{{ label }}</div>
+                    <div class="text-green-900 font-bold text-sm">{{ val }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-xl font-bold text-green-800 mb-4">Classification Stages</h2>
+            <div class="space-y-4">
+                {% for chip, title, desc in [
+                    ('chip-nodr','No DR','Healthy retina. No signs of diabetic retinopathy detected.'),
+                    ('chip-mild','Mild DR','Microaneurysms present. Early-stage, usually asymptomatic.'),
+                    ('chip-mod','Moderate DR','Hemorrhages and exudates visible. Significant vascular damage.'),
+                    ('chip-severe','Severe DR','Extensive damage. High risk of vision loss — immediate care required.')
+                ] %}
+                <div class="flex items-start gap-4 p-4 card-soft rounded-xl">
+                    <span class="{{ chip }} px-3 py-1 rounded-full text-sm font-bold flex-shrink-0">{{ title }}</span>
+                    <p class="text-green-700 text-sm">{{ desc }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="card p-6 rounded-2xl">
+            <h2 class="text-lg font-bold text-green-800 mb-3">Preprocessing Pipeline</h2>
+            <ol class="space-y-2 text-green-700 text-sm">
+                <li class="flex gap-2"><span class="font-bold text-green-500">1.</span> Resize image to 224×224 pixels</li>
+                <li class="flex gap-2"><span class="font-bold text-green-500">2.</span> Apply CLAHE (contrast-limited adaptive histogram equalization)</li>
+                <li class="flex gap-2"><span class="font-bold text-green-500">3.</span> ImageNet normalization (mean subtraction + std division)</li>
+                <li class="flex gap-2"><span class="font-bold text-green-500">4.</span> Feed into MobileNetV3 → softmax → 4 class probabilities</li>
+            </ol>
+        </div>
+    </div>
+    <div class="mt-10 text-center"><a href="/upload" class="btn-primary px-10 py-4">Try Detection →</a></div>
+</div>
+{% endblock %}

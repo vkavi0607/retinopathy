@@ -1,0 +1,329 @@
+{% extends "components/base.html" %}
+
+{% block title %}About - RetinalAI{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-6 py-12">
+    <!-- Header -->
+    <div class="text-center space-y-4 mb-16 animate-slide-in">
+        <h1 class="text-5xl font-bold">About <span class="gradient-text">RetinalAI</span></h1>
+        <p class="text-xl text-slate-300 max-w-2xl mx-auto">
+            Revolutionizing diabetic retinopathy detection with AI and explainability
+        </p>
+    </div>
+    
+    <!-- Mission Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+        <div class="animate-slide-in stagger-1 space-y-6">
+            <div>
+                <h2 class="text-3xl font-bold mb-4">Our Mission</h2>
+                <p class="text-slate-300 leading-relaxed text-lg mb-4">
+                    RetinalAI is dedicated to making advanced diabetic retinopathy detection accessible to healthcare providers worldwide. We combine cutting-edge artificial intelligence with medical expertise to enable early detection and timely intervention.
+                </p>
+                <p class="text-slate-300 leading-relaxed text-lg">
+                    Our platform leverages explainable AI to provide doctors with not just a diagnosis, but a clear understanding of why our system reached that conclusion. This transparency builds trust and enables better clinical decision-making.
+                </p>
+            </div>
+        </div>
+        
+        <div class="glass p-8 rounded-2xl animate-slide-in stagger-2">
+            <h3 class="text-2xl font-bold mb-6">Key Statistics</h3>
+            <div class="space-y-4">
+                <div class="flex items-start gap-4">
+                    <div class="text-3xl font-bold gradient-text">422M</div>
+                    <div>
+                        <p class="font-bold">People with Diabetes</p>
+                        <p class="text-sm text-slate-400">Worldwide (WHO, 2024)</p>
+                    </div>
+                </div>
+                <div class="border-t border-slate-700 pt-4 flex items-start gap-4">
+                    <div class="text-3xl font-bold gradient-text">93M</div>
+                    <div>
+                        <p class="font-bold">With Diabetic Retinopathy</p>
+                        <p class="text-sm text-slate-400">Vision-threatening condition</p>
+                    </div>
+                </div>
+                <div class="border-t border-slate-700 pt-4 flex items-start gap-4">
+                    <div class="text-3xl font-bold gradient-text">95%</div>
+                    <div>
+                        <p class="font-bold">Early Detection Success Rate</p>
+                        <p class="text-sm text-slate-400">With proper intervention</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Technology Section -->
+    <section class="mb-16">
+        <h2 class="text-4xl font-bold mb-12 text-center">Our Technology</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Deep Learning -->
+            <div class="glass p-8 rounded-2xl space-y-4 animate-slide-in stagger-1 hover:border-cyan-500/50 transition-all">
+                <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold">Deep Learning</h3>
+                <p class="text-slate-300">
+                    <strong>MobileNetV3</strong> - Efficient convolutional neural network trained on thousands of retinal images for accurate DR classification into 4 stages.
+                </p>
+                <ul class="text-sm text-slate-400 space-y-1">
+                    <li>✓ 95%+ accuracy on test datasets</li>
+                    <li>✓ Sub-2 second inference time</li>
+                    <li>✓ Lightweight for edge deployment</li>
+                </ul>
+            </div>
+            
+            <!-- Explainability -->
+            <div class="glass p-8 rounded-2xl space-y-4 animate-slide-in stagger-2 hover:border-pink-500/50 transition-all">
+                <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-pink-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold">Grad-CAM Heatmaps</h3>
+                <p class="text-slate-300">
+                    <strong>Explainable AI</strong> - Gradient-weighted Class Activation Maps show exactly which regions of the retina influenced the diagnosis.
+                </p>
+                <ul class="text-sm text-slate-400 space-y-1">
+                    <li>✓ Visual attention maps</li>
+                    <li>✓ Clinical interpretability</li>
+                    <li>✓ Trust & transparency</li>
+                </ul>
+            </div>
+            
+            <!-- Image Processing -->
+            <div class="glass p-8 rounded-2xl space-y-4 animate-slide-in stagger-3 hover:border-purple-500/50 transition-all">
+                <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold">Image Processing</h3>
+                <p class="text-slate-300">
+                    <strong>OpenCV & NumPy</strong> - Advanced preprocessing including CLAHE contrast enhancement, quality validation, and normalization.
+                </p>
+                <ul class="text-sm text-slate-400 space-y-1">
+                    <li>✓ Blur detection</li>
+                    <li>✓ Quality assessment</li>
+                    <li>✓ Contrast enhancement</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tech Stack -->
+    <section class="mb-16">
+        <h2 class="text-4xl font-bold mb-12 text-center">Technology Stack</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Frontend -->
+            <div class="glass p-6 rounded-2xl space-y-4 animate-slide-in stagger-1">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <span class="text-2xl">🎨</span>
+                    Frontend
+                </h3>
+                <ul class="space-y-2 text-slate-300 text-sm">
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-cyan-400 rounded-full"></span>
+                        HTML5
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-cyan-400 rounded-full"></span>
+                        Tailwind CSS
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-cyan-400 rounded-full"></span>
+                        Vanilla JavaScript
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-cyan-400 rounded-full"></span>
+                        Glassmorphism UI
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Backend -->
+            <div class="glass p-6 rounded-2xl space-y-4 animate-slide-in stagger-2">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <span class="text-2xl">⚙️</span>
+                    Backend
+                </h3>
+                <ul class="space-y-2 text-slate-300 text-sm">
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-pink-400 rounded-full"></span>
+                        Python 3.9+
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-pink-400 rounded-full"></span>
+                        Flask
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-pink-400 rounded-full"></span>
+                        Werkzeug
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-pink-400 rounded-full"></span>
+                        CORS Support
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- AI/ML -->
+            <div class="glass p-6 rounded-2xl space-y-4 animate-slide-in stagger-3">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <span class="text-2xl">🧠</span>
+                    AI/ML
+                </h3>
+                <ul class="space-y-2 text-slate-300 text-sm">
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-purple-400 rounded-full"></span>
+                        TensorFlow 2.x
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-purple-400 rounded-full"></span>
+                        Keras
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-purple-400 rounded-full"></span>
+                        MobileNetV3
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-purple-400 rounded-full"></span>
+                        Grad-CAM
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Image Processing -->
+            <div class="glass p-6 rounded-2xl space-y-4 animate-slide-in stagger-4">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <span class="text-2xl">🖼️</span>
+                    Image Processing
+                </h3>
+                <ul class="space-y-2 text-slate-300 text-sm">
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+                        OpenCV
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+                        NumPy
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+                        Pillow
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+                        SciPy
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Team Section -->
+    <section class="mb-16">
+        <h2 class="text-4xl font-bold mb-12 text-center">Developed With Care</h2>
+        
+        <div class="glass p-12 rounded-2xl text-center space-y-6 border border-cyan-500/30">
+            <p class="text-xl text-slate-300 leading-relaxed">
+                RetinalAI was created by a team of healthcare technologists and AI researchers passionate about 
+                making advanced diagnostic tools accessible to everyone. Our goal is to support ophthalmologists 
+                and healthcare providers in detecting diabetic retinopathy early when intervention is most effective.
+            </p>
+            
+            <div class="border-t border-slate-700 pt-8">
+                <h3 class="text-lg font-bold mb-4">Our Values</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-cyan-400">🎯 Accuracy</h4>
+                        <p class="text-slate-400">95%+ accuracy with rigorous validation</p>
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-pink-400">🔬 Explainability</h4>
+                        <p class="text-slate-400">Transparent AI with clinical interpretability</p>
+                    </div>
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-purple-400">🤝 Accessibility</h4>
+                        <p class="text-slate-400">Available to healthcare providers worldwide</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="mb-16">
+        <h2 class="text-4xl font-bold mb-12 text-center">Frequently Asked Questions</h2>
+        
+        <div class="space-y-4">
+            <details class="glass p-6 rounded-2xl group cursor-pointer animate-slide-in stagger-1">
+                <summary class="font-bold flex items-center justify-between">
+                    <span>What is Diabetic Retinopathy?</span>
+                    <svg class="w-5 h-5 transition group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </summary>
+                <p class="text-slate-300 mt-4">
+                    Diabetic retinopathy is a diabetes complication that damages blood vessels in the light-sensitive tissue at the back of the eye (retina). It can lead to vision loss and blindness if left untreated. Early detection and intervention significantly improve outcomes.
+                </p>
+            </details>
+            
+            <details class="glass p-6 rounded-2xl group cursor-pointer animate-slide-in stagger-2">
+                <summary class="font-bold flex items-center justify-between">
+                    <span>How accurate is RetinalAI?</span>
+                    <svg class="w-5 h-5 transition group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </summary>
+                <p class="text-slate-300 mt-4">
+                    RetinalAI achieves 95%+ accuracy on standardized test datasets. However, like all AI systems, it should be used as a screening tool to assist doctors, not replace clinical judgment. Always consult with an ophthalmologist for definitive diagnosis.
+                </p>
+            </details>
+            
+            <details class="glass p-6 rounded-2xl group cursor-pointer animate-slide-in stagger-3">
+                <summary class="font-bold flex items-center justify-between">
+                    <span>Can I use smartphone photos?</span>
+                    <svg class="w-5 h-5 transition group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </summary>
+                <p class="text-slate-300 mt-4">
+                    We recommend high-quality retinal images from fundus cameras. Smartphone photos may work if properly focused, well-lit, and of sufficient resolution (512x512 minimum). Our system validates image quality automatically.
+                </p>
+            </details>
+            
+            <details class="glass p-6 rounded-2xl group cursor-pointer animate-slide-in stagger-4">
+                <summary class="font-bold flex items-center justify-between">
+                    <span>Is my data private and secure?</span>
+                    <svg class="w-5 h-5 transition group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </summary>
+                <p class="text-slate-300 mt-4">
+                    Your privacy is our priority. Images are processed securely and not stored longer than necessary for analysis. We comply with healthcare data protection regulations. Always ensure you have proper consent before uploading patient data.
+                </p>
+            </details>
+        </div>
+    </section>
+    
+    <!-- CTA -->
+    <div class="glass p-12 rounded-2xl text-center space-y-6 border border-cyan-500/30">
+        <h2 class="text-3xl font-bold">Ready to Try RetinalAI?</h2>
+        <p class="text-lg text-slate-300">
+            Start screening for diabetic retinopathy today with our advanced AI system
+        </p>
+        <a href="/upload" class="btn-primary inline-flex items-center gap-2 px-8 py-4 text-lg">
+            <span>Get Started</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+        </a>
+    </div>
+</div>
+{% endblock %}

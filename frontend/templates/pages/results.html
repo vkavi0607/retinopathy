@@ -1,0 +1,111 @@
+{% extends "components/base.html" %}
+{% block title %}Analysis Results - RetinalAI{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-12 animate-slide-in">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+        <div>
+            <h1 class="text-4xl font-black text-green-900">Analysis <span class="gradient-text">Results</span></h1>
+            <p class="text-green-500 mt-1 text-sm">{{ timestamp or '' }}</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <a href="/api/download/pdf"     class="btn-secondary text-sm px-4 py-2">📄 PDF Report</a>
+            <a href="/api/download/csv"     class="btn-secondary text-sm px-4 py-2">📊 CSV Export</a>
+            <a href="/api/download/heatmap" class="btn-secondary text-sm px-4 py-2">🔥 Heatmap</a>
+            <a href="/upload"               class="btn-primary   text-sm px-4 py-2">+ New Analysis</a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Diagnosis -->
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-lg font-bold text-green-800 mb-6">Diagnosis</h2>
+            {% set chip_cls = {'No DR':'chip-nodr','Mild':'chip-mild','Moderate':'chip-mod','Severe':'chip-severe'} %}
+            <div class="text-center py-4">
+                <div class="text-6xl mb-4">
+                    {% if diagnosis == 'No DR' %}✅{% elif diagnosis == 'Mild' %}⚠️{% elif diagnosis == 'Moderate' %}🟠{% else %}🚨{% endif %}
+                </div>
+                <span class="text-2xl font-black px-5 py-2 rounded-full {{ chip_cls.get(diagnosis,'chip-nodr') }}">{{ diagnosis }}</span>
+                <div class="text-green-600 text-sm mt-3">{{ explanation.get('stage','') }}</div>
+                <div class="mt-4 inline-flex items-center gap-2 bg-green-50 border border-green-200 px-4 py-2 rounded-full">
+                    <span class="text-green-600 text-sm">Confidence:</span>
+                    <span class="text-green-900 font-black">{{ "%.1f"|format(confidence) }}%</span>
+                </div>
+            </div>
+
+            <!-- Confidence Bars -->
+            <div class="space-y-3 mt-6">
+                {% set bar = {'No DR':'bg-green-500','Mild':'bg-yellow-400','Moderate':'bg-orange-400','Severe':'bg-red-500'} %}
+                {% for stage, score in confidence_scores.items() %}
+                <div>
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="text-green-800 font-medium">{{ stage }}</span>
+                        <span class="text-green-900 font-bold">{{ "%.1f"|format(score) }}%</span>
+                    </div>
+                    <div class="h-2.5 bg-green-100 rounded-full overflow-hidden">
+                        <div class="{{ bar.get(stage,'bg-green-500') }} h-full rounded-full transition-all duration-700"
+                             style="width:{{ score }}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Heatmap -->
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-lg font-bold text-green-800 mb-2">Grad-CAM Heatmap</h2>
+            <p class="text-green-500 text-xs mb-4">Red regions = areas of high model attention</p>
+            {% if heatmap %}
+            <div class="rounded-xl overflow-hidden bg-green-50 h-64 flex items-center justify-center border border-green-100">
+                <img src="{{ heatmap }}" alt="Grad-CAM heatmap" class="w-full h-full object-contain">
+            </div>
+            {% else %}
+            <div class="rounded-xl bg-green-50 border border-green-100 h-64 flex items-center justify-center">
+                <div class="text-center text-green-400">
+                    <div class="text-4xl mb-2">🔥</div>
+                    <p class="text-sm">Heatmap not available</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Patient Info -->
+    {% if patient_name or patient_id or patient_age or patient_gender %}
+    <div class="card p-6 rounded-2xl mb-8">
+        <h2 class="text-base font-bold text-green-800 mb-4">Patient Information</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {% if patient_name %}<div class="card-soft p-3 rounded-xl"><div class="text-xs text-green-500">Name</div><div class="font-semibold text-green-900 mt-1">{{ patient_name }}</div></div>{% endif %}
+            {% if patient_id   %}<div class="card-soft p-3 rounded-xl"><div class="text-xs text-green-500">Patient ID</div><div class="font-semibold text-green-900 mt-1">{{ patient_id }}</div></div>{% endif %}
+            {% if patient_age  %}<div class="card-soft p-3 rounded-xl"><div class="text-xs text-green-500">Age</div><div class="font-semibold text-green-900 mt-1">{{ patient_age }}</div></div>{% endif %}
+            {% if patient_gender %}<div class="card-soft p-3 rounded-xl"><div class="text-xs text-green-500">Gender</div><div class="font-semibold text-green-900 mt-1">{{ patient_gender }}</div></div>{% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Clinical Explanation -->
+    {% if explanation %}
+    <div class="card p-8 rounded-2xl mb-8">
+        <h2 class="text-lg font-bold text-green-800 mb-4">Clinical Findings</h2>
+        {% if explanation.get('description') %}
+        <p class="text-green-700 mb-4 leading-relaxed">{{ explanation.description }}</p>
+        {% endif %}
+        {% if explanation.get('detailed') %}
+        <div class="card-soft rounded-xl p-5 text-sm text-green-800 whitespace-pre-line font-mono leading-relaxed">{{ explanation.detailed }}</div>
+        {% endif %}
+        {% if explanation.get('recommendation') %}
+        <div class="mt-5 border-l-4 border-green-500 pl-4 bg-green-50 py-3 rounded-r-xl">
+            <p class="font-bold text-green-700 text-sm mb-1">Recommendation</p>
+            <p class="text-green-800 text-sm">{{ explanation.recommendation }}</p>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Disclaimer -->
+    <div class="card-soft rounded-xl p-4 text-xs text-green-500 text-center border border-green-200">
+        ⚠️ This AI result is for research/educational purposes only.
+        Always consult a qualified ophthalmologist before any clinical decision.
+    </div>
+</div>
+{% endblock %}

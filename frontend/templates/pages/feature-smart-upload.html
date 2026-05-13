@@ -1,0 +1,44 @@
+{% extends "components/base.html" %}
+{% block title %}Smart Upload - RetinalAI{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12 animate-slide-in">
+    <a href="/features" class="text-green-500 text-sm hover:underline mb-8 block">← Back to Features</a>
+    <div class="text-center mb-12">
+        <div class="text-7xl mb-4">📤</div>
+        <h1 class="text-4xl font-black text-green-900 mb-3">Smart Upload</h1>
+        <p class="text-green-700 text-lg">Intelligent image intake with real-time validation and preview.</p>
+    </div>
+    <div class="space-y-6">
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-xl font-bold text-green-800 mb-4">How It Works</h2>
+            <ul class="space-y-3 text-green-700 text-sm">
+                <li class="flex gap-3"><span class="w-6 h-6 rounded-full gradient-green text-white text-xs flex items-center justify-center flex-shrink-0">1</span>Drag and drop your retinal image, or click to browse your files.</li>
+                <li class="flex gap-3"><span class="w-6 h-6 rounded-full gradient-green text-white text-xs flex items-center justify-center flex-shrink-0">2</span>A live preview is shown instantly — verify it's the correct image before submitting.</li>
+                <li class="flex gap-3"><span class="w-6 h-6 rounded-full gradient-green text-white text-xs flex items-center justify-center flex-shrink-0">3</span>Optionally fill in patient name, ID, age, and gender to include them in the PDF report.</li>
+                <li class="flex gap-3"><span class="w-6 h-6 rounded-full gradient-green text-white text-xs flex items-center justify-center flex-shrink-0">4</span>Click Analyze — the image is validated for quality before the AI processes it.</li>
+            </ul>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="card p-6 rounded-2xl">
+                <h3 class="font-bold text-green-800 mb-3">✅ Supported Formats</h3>
+                <ul class="text-green-700 text-sm space-y-1">
+                    <li>PNG — lossless, ideal for retinal scans</li>
+                    <li>JPG / JPEG — common fundus camera output</li>
+                    <li>BMP — uncompressed bitmap</li>
+                    <li>TIFF — high-resolution medical format</li>
+                </ul>
+            </div>
+            <div class="card p-6 rounded-2xl">
+                <h3 class="font-bold text-green-800 mb-3">📐 Requirements</h3>
+                <ul class="text-green-700 text-sm space-y-1">
+                    <li>Minimum resolution: 128 × 128 px</li>
+                    <li>Recommended: 512 × 512 px or higher</li>
+                    <li>Maximum file size: 16 MB</li>
+                    <li>Color (RGB) images only</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="mt-10 text-center"><a href="/upload" class="btn-primary px-10 py-4">Try It Now →</a></div>
+</div>
+{% endblock %}

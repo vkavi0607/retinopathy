@@ -1,0 +1,35 @@
+{% extends "components/base.html" %}
+{% block title %}Features - RetinalAI{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-12 animate-slide-in">
+    <div class="text-center mb-14">
+        <h1 class="text-5xl font-black text-green-900 mb-4">Platform <span class="gradient-text">Features</span></h1>
+        <p class="text-green-700 text-lg max-w-2xl mx-auto">Everything you need for accurate, explainable diabetic retinopathy detection.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% set features = [
+            ('smart-upload',       '📤', 'Smart Upload',         'Drag-and-drop interface with automatic image quality validation before analysis begins.'),
+            ('ai-detection',       '🧠', 'AI Detection',         'MobileNetV3-powered deep learning classifies retinal images into 4 DR severity stages.'),
+            ('explainable-ai',     '🔥', 'Explainable AI',       'Grad-CAM heatmaps highlight the exact retinal regions the AI uses to make its decision.'),
+            ('confidence-scores',  '📊', 'Confidence Scores',    'Per-class probability breakdown lets clinicians understand model certainty at a glance.'),
+            ('quality-check',      '✅', 'Quality Check',        'Automated blur, brightness, and resolution validation ensures only usable images are analyzed.'),
+            ('download-results',   '📄', 'Download Results',     'Export full PDF diagnostic reports or raw CSV data for patient records and research.')
+        ] %}
+        {% for slug, emoji, title, desc in features %}
+        <a href="/features/{{ slug }}" class="card p-8 rounded-2xl hover:border-green-400 hover:shadow-lg transition-all group">
+            <div class="text-5xl mb-5">{{ emoji }}</div>
+            <h3 class="text-xl font-bold text-green-900 group-hover:text-green-600 transition mb-3">{{ title }}</h3>
+            <p class="text-green-700 text-sm leading-relaxed mb-4">{{ desc }}</p>
+            <span class="text-green-500 text-sm font-semibold">Learn more →</span>
+        </a>
+        {% endfor %}
+    </div>
+
+    <div class="mt-16 card rounded-2xl p-10 text-center border-green-300">
+        <h2 class="text-3xl font-black text-green-900 mb-4">Ready to Try?</h2>
+        <p class="text-green-700 mb-6">Sign up for free and analyze your first retinal image in under a minute.</p>
+        <a href="/register" class="btn-primary px-10 py-4 text-lg">Get Started Free</a>
+    </div>
+</div>
+{% endblock %}

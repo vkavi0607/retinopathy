@@ -1,0 +1,109 @@
+{% extends "components/base.html" %}
+{% block title %}Sample Gallery - RetinalAI{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-12 animate-slide-in">
+    <div class="text-center mb-12">
+        <h1 class="text-5xl font-black text-green-900 mb-4">Sample <span class="gradient-text">Retinal Gallery</span></h1>
+        <p class="text-green-700 text-lg max-w-2xl mx-auto">
+            Browse real retinal images across all four diabetic retinopathy severity stages.
+            These samples demonstrate what the AI model analyzes.
+        </p>
+    </div>
+
+    <!-- No DR -->
+    <div class="mb-12">
+        <div class="flex items-center gap-3 mb-6">
+            <span class="chip-nodr px-4 py-1.5 rounded-full text-sm font-bold">✅ No DR — Healthy</span>
+            <span class="text-green-600 text-sm">No signs of diabetic retinopathy. Normal blood vessel structure.</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for img in ['retinal_normal.jpg', 'sample_HEALTHY_normal.jpg', 'retina_normal.jpg'] %}
+            <div class="card rounded-2xl overflow-hidden hover:shadow-lg transition group">
+                <div class="h-48 bg-green-50 overflow-hidden">
+                    <img src="/dataset/{{ img }}" alt="Healthy retina"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                         onerror="this.parentElement.innerHTML='<div class=\'flex items-center justify-center h-full text-green-300 text-4xl\'>👁️</div>'">
+                </div>
+                <div class="p-4">
+                    <span class="chip-nodr px-2 py-0.5 rounded-full text-xs font-bold">No DR</span>
+                    <p class="text-green-700 text-xs mt-2">Healthy retinal fundus — normal vasculature</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Mild -->
+    <div class="mb-12">
+        <div class="flex items-center gap-3 mb-6">
+            <span class="chip-mild px-4 py-1.5 rounded-full text-sm font-bold">⚠️ Mild DR</span>
+            <span class="text-green-600 text-sm">Early microaneurysms visible. Usually asymptomatic.</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for img in ['retinal_mild_dr.jpg', 'sample_MILD_dr.jpg', 'retina_mild.jpg'] %}
+            <div class="card rounded-2xl overflow-hidden hover:shadow-lg transition group">
+                <div class="h-48 bg-yellow-50 overflow-hidden">
+                    <img src="/dataset/{{ img }}" alt="Mild DR"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                         onerror="this.parentElement.innerHTML='<div class=\'flex items-center justify-center h-full text-yellow-300 text-4xl\'>👁️</div>'">
+                </div>
+                <div class="p-4">
+                    <span class="chip-mild px-2 py-0.5 rounded-full text-xs font-bold">Mild DR</span>
+                    <p class="text-green-700 text-xs mt-2">Small microaneurysms — early stage changes</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Moderate -->
+    <div class="mb-12">
+        <div class="flex items-center gap-3 mb-6">
+            <span class="chip-mod px-4 py-1.5 rounded-full text-sm font-bold">🟠 Moderate DR</span>
+            <span class="text-green-600 text-sm">Significant hemorrhages and exudates. Requires monitoring.</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for img in ['retinal_moderate_dr.jpg', 'sample_MODERATE_dr.jpg', 'retina_moderate.jpg'] %}
+            <div class="card rounded-2xl overflow-hidden hover:shadow-lg transition group">
+                <div class="h-48 bg-orange-50 overflow-hidden">
+                    <img src="/dataset/{{ img }}" alt="Moderate DR"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                         onerror="this.parentElement.innerHTML='<div class=\'flex items-center justify-center h-full text-orange-300 text-4xl\'>👁️</div>'">
+                </div>
+                <div class="p-4">
+                    <span class="chip-mod px-2 py-0.5 rounded-full text-xs font-bold">Moderate DR</span>
+                    <p class="text-green-700 text-xs mt-2">Multiple hemorrhages — vascular damage progressing</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Severe -->
+    <div class="mb-12">
+        <div class="flex items-center gap-3 mb-6">
+            <span class="chip-severe px-4 py-1.5 rounded-full text-sm font-bold">🚨 Severe DR</span>
+            <span class="text-green-600 text-sm">Critical stage. Immediate ophthalmologist consultation required.</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for img in ['retinal_severe_dr.jpg', 'sample_SEVERE_dr.jpg', 'retina_severe.jpg'] %}
+            <div class="card rounded-2xl overflow-hidden hover:shadow-lg transition group">
+                <div class="h-48 bg-red-50 overflow-hidden">
+                    <img src="/dataset/{{ img }}" alt="Severe DR"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                         onerror="this.parentElement.innerHTML='<div class=\'flex items-center justify-center h-full text-red-300 text-4xl\'>👁️</div>'">
+                </div>
+                <div class="p-4">
+                    <span class="chip-severe px-2 py-0.5 rounded-full text-xs font-bold">Severe DR</span>
+                    <p class="text-green-700 text-xs mt-2">Extensive damage — high risk of vision loss</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="text-center mt-8">
+        <a href="/upload" class="btn-primary px-10 py-4 text-lg">Analyze Your Own Image →</a>
+    </div>
+</div>
+{% endblock %}

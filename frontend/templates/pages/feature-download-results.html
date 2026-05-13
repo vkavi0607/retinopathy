@@ -1,0 +1,50 @@
+{% extends "components/base.html" %}
+{% block title %}Download Results - RetinalAI{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12 animate-slide-in">
+    <a href="/features" class="text-green-500 text-sm hover:underline mb-8 block">← Back to Features</a>
+    <div class="text-center mb-12">
+        <div class="text-7xl mb-4">📄</div>
+        <h1 class="text-4xl font-black text-green-900 mb-3">Download Results</h1>
+        <p class="text-green-700 text-lg">Export professional diagnostic reports in PDF, CSV, or heatmap PNG format.</p>
+    </div>
+    <div class="space-y-6">
+        <div class="grid md:grid-cols-3 gap-6">
+            {% for icon, fmt, title, desc in [
+                ('📄','PDF','PDF Report','A complete diagnostic report including patient info, diagnosis, confidence breakdown, Grad-CAM heatmap, clinical findings, and recommendations — ready to print or share.'),
+                ('📊','CSV','CSV Export','Raw analysis data in spreadsheet format — ideal for research databases, hospital record systems, or batch analysis pipelines.'),
+                ('🔥','PNG','Heatmap Image','The Grad-CAM heatmap as a standalone PNG image — useful for presentations, publications, or embedding in electronic health records.')
+            ] %}
+            <div class="card p-6 rounded-2xl text-center hover:border-green-400 hover:shadow-md transition">
+                <div class="text-5xl mb-4">{{ icon }}</div>
+                <span class="chip-nodr px-3 py-1 rounded-full text-xs font-bold">{{ fmt }}</span>
+                <h3 class="text-lg font-bold text-green-900 mt-3 mb-2">{{ title }}</h3>
+                <p class="text-green-700 text-xs leading-relaxed">{{ desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-xl font-bold text-green-800 mb-4">PDF Report Contents</h2>
+            <ul class="space-y-2 text-green-700 text-sm">
+                <li class="flex gap-2"><span class="text-green-500">✓</span> Report date and timestamp</li>
+                <li class="flex gap-2"><span class="text-green-500">✓</span> Patient name, ID, age, and gender</li>
+                <li class="flex gap-2"><span class="text-green-500">✓</span> Diagnosis stage and overall confidence percentage</li>
+                <li class="flex gap-2"><span class="text-green-500">✓</span> Per-class confidence score breakdown table</li>
+                <li class="flex gap-2"><span class="text-green-500">✓</span> Grad-CAM heatmap visualisation</li>
+                <li class="flex gap-2"><span class="text-green-500">✓</span> Clinical findings and detailed analysis</li>
+                <li class="flex gap-2"><span class="text-green-500">✓</span> Specialist recommendations</li>
+                <li class="flex gap-2"><span class="text-green-500">✓</span> Medical disclaimer</li>
+            </ul>
+        </div>
+
+        <div class="card p-6 rounded-2xl bg-green-50 border-green-200">
+            <p class="text-green-700 text-sm">
+                <strong>📌 Note:</strong> Download links appear on the Results page after completing an analysis.
+                All downloads are generated on-the-fly and never stored on the server.
+            </p>
+        </div>
+    </div>
+    <div class="mt-10 text-center"><a href="/upload" class="btn-primary px-10 py-4">Run an Analysis →</a></div>
+</div>
+{% endblock %}

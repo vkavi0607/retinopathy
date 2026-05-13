@@ -1,0 +1,53 @@
+{% extends "components/base.html" %}
+{% block title %}Confidence Scores - RetinalAI{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12 animate-slide-in">
+    <a href="/features" class="text-green-500 text-sm hover:underline mb-8 block">← Back to Features</a>
+    <div class="text-center mb-12">
+        <div class="text-7xl mb-4">📊</div>
+        <h1 class="text-4xl font-black text-green-900 mb-3">Confidence Scores</h1>
+        <p class="text-green-700 text-lg">Understand the AI's certainty level across all 4 DR severity stages.</p>
+    </div>
+    <div class="space-y-6">
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-xl font-bold text-green-800 mb-4">How Confidence Works</h2>
+            <p class="text-green-700 text-sm leading-relaxed mb-6">
+                RetinalAI's final layer uses <strong>Softmax activation</strong>, which converts the raw model outputs
+                into a probability distribution across all 4 classes. Each value represents how confident the model
+                is that the image belongs to that severity stage. All values sum to 100%.
+            </p>
+            <!-- Demo confidence bar example -->
+            <div class="space-y-3">
+                {% for stage, pct, chip in [
+                    ('No DR',   8,  'bg-green-500'),
+                    ('Mild',    12, 'bg-yellow-400'),
+                    ('Moderate',22, 'bg-orange-400'),
+                    ('Severe',  58, 'bg-red-500')
+                ] %}
+                <div>
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="text-green-800 font-medium">{{ stage }}</span>
+                        <span class="text-green-900 font-bold">{{ pct }}%</span>
+                    </div>
+                    <div class="h-3 bg-green-100 rounded-full overflow-hidden">
+                        <div class="{{ chip }} h-full rounded-full" style="width:{{ pct }}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <p class="text-green-500 text-xs mt-3 text-center">Example output — Severe DR predicted at 58% confidence</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="card p-6 rounded-2xl">
+                <h3 class="font-bold text-green-800 mb-3">High Confidence (>80%)</h3>
+                <p class="text-green-700 text-sm">The model is very certain about its prediction. The image features clearly match one DR stage.</p>
+            </div>
+            <div class="card p-6 rounded-2xl">
+                <h3 class="font-bold text-green-800 mb-3">Low Confidence (<50%)</h3>
+                <p class="text-green-700 text-sm">The image may have ambiguous features. Always re-examine borderline cases with a specialist.</p>
+            </div>
+        </div>
+    </div>
+    <div class="mt-10 text-center"><a href="/upload" class="btn-primary px-10 py-4">See Your Scores →</a></div>
+</div>
+{% endblock %}

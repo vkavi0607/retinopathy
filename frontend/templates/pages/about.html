@@ -1,0 +1,60 @@
+{% extends "components/base.html" %}
+{% block title %}About - RetinalAI{% endblock %}
+{% block content %}
+<div class="max-w-5xl mx-auto px-6 py-16 animate-slide-in">
+    <div class="text-center mb-16">
+        <h1 class="text-5xl font-black text-green-900 mb-4">About <span class="gradient-text">RetinalAI</span></h1>
+        <p class="text-green-700 text-lg max-w-2xl mx-auto">
+            An AI-powered diabetic retinopathy detection system built for clinical assistance, final year research, and educational demonstration.
+        </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-2xl font-bold mb-4 text-green-700">🎯 Mission</h2>
+            <p class="text-green-800 leading-relaxed">
+                RetinalAI aims to democratize early diabetic retinopathy screening using state-of-the-art deep learning.
+                By combining MobileNetV3 classification with Grad-CAM visual explanations, clinicians get both a diagnosis and the reasoning behind it.
+            </p>
+        </div>
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-2xl font-bold mb-4 text-green-700">🧠 Technology Stack</h2>
+            <ul class="text-green-800 space-y-2 text-sm">
+                <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> MobileNetV3Small neural network</li>
+                <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> CLAHE image enhancement preprocessing</li>
+                <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> Grad-CAM explainability heatmaps</li>
+                <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> 4-class DR severity classification</li>
+                <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> Flask RESTful backend API</li>
+                <li class="flex gap-2"><span class="text-green-500 font-bold">✅</span> PDF &amp; CSV report generation</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card p-8 rounded-2xl mb-8">
+        <h2 class="text-2xl font-bold text-green-900 mb-6 text-center">DR Severity Stages</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5 text-center">
+            <div class="card-soft rounded-xl p-5 border-green-200">
+                <div class="chip-nodr inline-block px-3 py-1 rounded-full text-sm font-bold mb-2">No DR</div>
+                <div class="text-green-700 text-xs mt-2">Healthy retina — no signs of damage</div>
+            </div>
+            <div class="card-soft rounded-xl p-5 border-yellow-100">
+                <div class="chip-mild inline-block px-3 py-1 rounded-full text-sm font-bold mb-2">Mild</div>
+                <div class="text-green-700 text-xs mt-2">Early microaneurysms visible</div>
+            </div>
+            <div class="card-soft rounded-xl p-5 border-orange-100">
+                <div class="chip-mod inline-block px-3 py-1 rounded-full text-sm font-bold mb-2">Moderate</div>
+                <div class="text-green-700 text-xs mt-2">Significant vascular damage</div>
+            </div>
+            <div class="card-soft rounded-xl p-5 border-red-100">
+                <div class="chip-severe inline-block px-3 py-1 rounded-full text-sm font-bold mb-2">Severe</div>
+                <div class="text-green-700 text-xs mt-2">Critical — urgent intervention</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-soft rounded-xl p-5 text-sm text-green-600 text-center border border-green-200">
+        ⚠️ <strong class="text-green-800">Disclaimer:</strong>
+        RetinalAI is a research and educational tool. All results must be verified by a qualified ophthalmologist before clinical use.
+    </div>
+</div>
+{% endblock %}

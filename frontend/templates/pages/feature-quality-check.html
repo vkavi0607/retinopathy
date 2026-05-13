@@ -1,0 +1,63 @@
+{% extends "components/base.html" %}
+{% block title %}Quality Check - RetinalAI{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12 animate-slide-in">
+    <a href="/features" class="text-green-500 text-sm hover:underline mb-8 block">← Back to Features</a>
+    <div class="text-center mb-12">
+        <div class="text-7xl mb-4">✅</div>
+        <h1 class="text-4xl font-black text-green-900 mb-3">Image Quality Check</h1>
+        <p class="text-green-700 text-lg">Automatic validation ensures only usable images reach the AI model.</p>
+    </div>
+    <div class="space-y-6">
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-xl font-bold text-green-800 mb-5">What Gets Checked</h2>
+            <div class="grid md:grid-cols-2 gap-5">
+                {% for icon, title, desc in [
+                    ('🔍','Resolution','Image must be at least 128×128 pixels. Low-resolution images are rejected as they lack sufficient retinal detail.'),
+                    ('💡','Brightness','Very dark (<20 brightness) or overexposed (>230 brightness) images are flagged as they may produce unreliable results.'),
+                    ('🌀','Sharpness','Laplacian variance is computed to detect blur. Blurry images where the optic disc and vessels are not clearly visible are flagged.'),
+                    ('👁️','Retinal Content','A green-channel dominance check verifies the image is likely a retinal fundus photograph and not an unrelated image.')
+                ] %}
+                <div class="card-soft p-5 rounded-xl">
+                    <div class="text-2xl mb-2">{{ icon }}</div>
+                    <h3 class="font-bold text-green-800 mb-1 text-sm">{{ title }}</h3>
+                    <p class="text-green-700 text-xs leading-relaxed">{{ desc }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="card p-8 rounded-2xl">
+            <h2 class="text-xl font-bold text-green-800 mb-4">Quality Score Breakdown</h2>
+            <div class="space-y-3">
+                {% for label, pct, color in [
+                    ('Resolution Score', 85, 'bg-green-500'),
+                    ('Sharpness Score',  72, 'bg-green-400'),
+                    ('Brightness Score', 91, 'bg-green-600')
+                ] %}
+                <div>
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="text-green-800 font-medium">{{ label }}</span>
+                        <span class="text-green-900 font-bold">{{ pct }}%</span>
+                    </div>
+                    <div class="h-2.5 bg-green-100 rounded-full overflow-hidden">
+                        <div class="{{ color }} h-full rounded-full" style="width:{{ pct }}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <p class="text-green-500 text-xs mt-3 text-center">Example quality scores for a good retinal image</p>
+        </div>
+        <div class="card p-6 rounded-2xl bg-green-50 border-green-200">
+            <h3 class="font-bold text-green-800 mb-3">💡 Tips for Good Images</h3>
+            <ul class="text-green-700 text-sm space-y-2">
+                <li class="flex gap-2"><span class="text-green-500 font-bold">✓</span> Use a calibrated fundus camera (Zeiss, Canon, Topcon)</li>
+                <li class="flex gap-2"><span class="text-green-500 font-bold">✓</span> Ensure pupil dilation for better fundus visibility</li>
+                <li class="flex gap-2"><span class="text-green-500 font-bold">✓</span> Keep the optic disc centred in frame</li>
+                <li class="flex gap-2"><span class="text-green-500 font-bold">✓</span> Avoid reflections and eyelash artifacts</li>
+                <li class="flex gap-2"><span class="text-green-500 font-bold">✓</span> Save as PNG or uncompressed TIFF where possible</li>
+            </ul>
+        </div>
+    </div>
+    <div class="mt-10 text-center"><a href="/upload" class="btn-primary px-10 py-4">Upload &amp; Check →</a></div>
+</div>
+{% endblock %}

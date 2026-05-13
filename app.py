@@ -27,12 +27,18 @@ from reportlab.lib import colors
 load_dotenv()
 
 # Import our custom modules
-from model import DRModel
-from utils import ImageProcessor, validate_image_quality
-from config import get_config
+import sys
+import os
+
+# Add root directory to python path so backend/models packages can be imported
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+from models.model_manager import DRModel
+from backend.utilities.utils import ImageProcessor, validate_image_quality
+from backend.config import get_config
 
 # Initialize Flask app
-app = Flask(__name__)
+app = Flask(__name__, template_folder='frontend/templates', static_folder='frontend/static')
 
 # Load configuration
 app.config.from_object(get_config())
@@ -71,6 +77,13 @@ def test():
 def serve_upload(filename):
     """Serve uploaded files (heatmaps, images)"""
     return send_file(os.path.join(app.config['UPLOAD_FOLDER'], secure_filename(filename)))
+
+
+@app.route('/dataset/<filename>')
+def serve_dataset(filename):
+    """Serve sample dataset images for the gallery page"""
+    dataset_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dataset')
+    return send_file(os.path.join(dataset_path, secure_filename(filename)))
 
 
 # Initialize AI Model
@@ -266,76 +279,76 @@ def generate_csv_export(patient_name, patient_id, patient_age, patient_gender, d
 @app.route('/')
 def landing():
     """Landing page"""
-    return render_template('landing.html')
+    return render_template('pages/landing.html')
 
 
 @app.route('/home')
 @login_required
 def home():
     """User home/dashboard"""
-    return render_template('home.html', username=session.get('user'))
+    return render_template('pages/home.html', username=session.get('user'))
 
 
 @app.route('/upload')
 @login_required
 def upload_page():
     """Upload page"""
-    return render_template('upload.html')
+    return render_template('pages/upload.html')
 
 
 @app.route('/about')
 def about():
     """About page"""
-    return render_template('about.html')
+    return render_template('pages/about.html')
 
 
 @app.route('/samples')
 @app.route('/gallery')
 def sample_gallery():
     """Sample eye images gallery - healthy and diseased"""
-    return render_template('sample-gallery.html')
+    return render_template('pages/sample-gallery.html')
 
 
 @app.route('/features')
 def features():
     """Features page"""
-    return render_template('features.html')
+    return render_template('pages/features.html')
 
 
 @app.route('/features/smart-upload')
 def feature_smart_upload():
     """Smart Upload feature details"""
-    return render_template('feature-smart-upload.html')
+    return render_template('pages/feature-smart-upload.html')
 
 
 @app.route('/features/ai-detection')
 def feature_ai_detection():
     """AI Detection feature details"""
-    return render_template('feature-ai-detection.html')
+    return render_template('pages/feature-ai-detection.html')
 
 
 @app.route('/features/explainable-ai')
 def feature_explainable_ai():
     """Explainable AI feature details"""
-    return render_template('feature-explainable-ai.html')
+    return render_template('pages/feature-explainable-ai.html')
 
 
 @app.route('/features/confidence-scores')
 def feature_confidence_scores():
     """Confidence Scores feature details"""
-    return render_template('feature-confidence-scores.html')
+    return render_template('pages/feature-confidence-scores.html')
 
 
 @app.route('/features/quality-check')
 def feature_quality_check():
     """Quality Check feature details"""
-    return render_template('feature-quality-check.html')
+    return render_template('pages/feature-quality-check.html')
 
 
 @app.route('/features/download-results')
 def feature_download_results():
     """Download Results feature details"""
-    return render_template('feature-download-results.html')
+    return render_template('pages/feature-download-results.html')
 
 
 @app.route('/history')
@@ -343,7 +356,7 @@ def feature_download_results():
 def history():
     """History page for past analyses"""
     history_results = session.get('history', [])
-    return render_template('history.html', history=history_results)
+    return render_template('pages/history.html', history=history_results)
 
 
 @app.route('/results')
@@ -353,7 +366,7 @@ def results():
     result = session.get('last_result')
     if not result:
         return redirect(url_for('upload_page'))
-    return render_template('results.html', **result)
+    return render_template('pages/results.html', **result)
 
 
 @app.route('/api/download/pdf')
@@ -489,7 +502,7 @@ def register():
             session['user'] = username
             return redirect(url_for('home'))
 
-    return render_template('register.html', message=message)
+    return render_template('pages/register.html', message=message)
 
 
 @app.route('/login', methods=['GET', 'POST'])
@@ -510,7 +523,7 @@ def login():
                 session['user'] = username
                 return redirect(url_for('home'))
 
-    return render_template('login.html', message=message)
+    return render_template('pages/login.html', message=message)
 
 
 @app.route('/logout')
@@ -773,13 +786,13 @@ def get_history():
 @app.errorhandler(404)
 def not_found(e):
     """Handle 404 errors"""
-    return render_template('error.html', message='Page not found'), 404
+    return render_template('pages/error.html', message='Page not found'), 404
 
 
 @app.errorhandler(500)
 def internal_error(e):
     """Handle 500 errors"""
-    return render_template('error.html', message='Internal server error'), 500
+    return render_template('pages/error.html', message='Internal server error'), 500
 
 
 if __name__ == '__main__':
