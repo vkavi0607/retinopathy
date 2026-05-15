@@ -63,7 +63,7 @@ wheels/
 htmlcov/
 
 # Model Files (optional - uncomment if storing large models)
-# models/*.h5
+models/*.h5
 # models/*.pkl
 
 # OS Files

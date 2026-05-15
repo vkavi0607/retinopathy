@@ -366,6 +366,10 @@ def results():
     result = session.get('last_result')
     if not result:
         return redirect(url_for('upload_page'))
+    
+    # Compute explanation dynamically so we don't exceed session cookie limit
+    result['explanation'] = get_explanation(result.get('diagnosis', 'No DR'))
+    
     return render_template('pages/results.html', **result)
 
 
@@ -385,7 +389,7 @@ def download_pdf():
         diagnosis = result.get('diagnosis', 'Unknown')
         confidence = result.get('confidence', 0)
         confidence_scores = result.get('confidence_scores', {})
-        explanation = result.get('explanation', {})
+        explanation = get_explanation(diagnosis)
         heatmap = result.get('heatmap', '')
         
         # Extract heatmap path from base64 or use the stored path
@@ -427,6 +431,7 @@ def download_heatmap():
             return jsonify({'error': 'No analysis available'}), 404
         
         heatmap = result.get('heatmap', '')
+        heatmap_filename = result.get('heatmap_filename', '')
         
         if heatmap and heatmap.startswith('data:'):
             # Decode base64 image
@@ -437,6 +442,13 @@ def download_heatmap():
             
             filename = f"RetinalAI_Heatmap_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
             return send_file(buffer, mimetype='image/png', as_attachment=True, download_name=filename)
+        elif heatmap_filename:
+            # Serve the saved file
+            filepath = os.path.join(app.config['UPLOAD_FOLDER'], heatmap_filename)
+            if os.path.exists(filepath):
+                return send_file(filepath, mimetype='image/png', as_attachment=True, download_name=f"RetinalAI_Heatmap_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png")
+            else:
+                return jsonify({'error': 'Heatmap file not found'}), 404
         else:
             return jsonify({'error': 'Heatmap not available'}), 404
     except Exception as e:
@@ -615,14 +627,16 @@ def api_upload():
         Image.fromarray(heatmap_image).save(heatmap_path)
         heatmap_base64 = None  # Don't embed in JSON
         # Step 5: Get explanation
-        dr_stages = ['No DR', 'Mild', 'Moderate', 'Severe']
+        dr_stages = ['No DR', 'Mild', 'Moderate', 'Severe', 'Proliferative DR']
         diagnosis = dr_stages[prediction]
-        explanation = get_explanation(diagnosis)
+        # Explanation will be fetched dynamically in /results to save session space
+        
         # Read optional patient details from request
         patient_name = request.form.get('patient_name', '').strip()
         patient_id = request.form.get('patient_id', '').strip()
         patient_age = request.form.get('patient_age', '').strip()
         patient_gender = request.form.get('patient_gender', '').strip()
+        
         # Build result object
         result_obj = {
             'timestamp': datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC'),
@@ -637,18 +651,29 @@ def api_upload():
                 'Mild': float(confidence_scores[1]) * 100,
                 'Moderate': float(confidence_scores[2]) * 100,
                 'Severe': float(confidence_scores[3]) * 100,
+                'Proliferative DR': float(confidence_scores[4]) * 100 if len(confidence_scores) > 4 else 0.0,
             },
             'heatmap': f'/uploads/{heatmap_filename}',  # URL to heatmap file
             'heatmap_filename': heatmap_filename,  # Reference to saved heatmap
-            'explanation': explanation,
             'quality_report': quality_report,
             'image_quality_status': image_quality_status
         }
-        # Store latest result and append to history
+        
+        # Store latest result in session (MUST be small < 4KB)
         session['last_result'] = result_obj
+        session.modified = True
+        
+        # Store tiny summary in history
         history = session.get('history', [])
-        history.insert(0, result_obj)
-        session['history'] = history[:20]  # keep last 20
+        history_summary = {
+            'timestamp': result_obj['timestamp'],
+            'diagnosis': diagnosis,
+            'confidence': confidence_score,
+            'patient_name': patient_name
+        }
+        history.insert(0, history_summary)
+        session['history'] = history[:10]  # keep last 10
+        session.modified = True
         # Return results
         return jsonify({'success': True}), 200
         
@@ -770,6 +795,28 @@ def get_explanation(diagnosis):
                 '• Retinal detachment\n'
                 '• Permanent vision loss or blindness\n\n'
                 'WITHOUT IMMEDIATE TREATMENT, BLINDNESS IS HIGHLY LIKELY!'
+            )
+        },
+        'Proliferative DR': {
+            'title': '🚨 PROLIFERATIVE Diabetic Retinopathy - End Stage 🚨',
+            'description': 'Advanced Proliferative DR detected. New fragile blood vessels are growing and bleeding into the eye.',
+            'severity': 4,
+            'stage': 'Stage 4 - Proliferative',
+            'recommendation': 'EMERGENCY: SEEK IMMEDIATE MEDICAL ATTENTION FROM A RETINA SPECIALIST!',
+            'detailed': (
+                '🔴🔴 CRITICAL: Eye Status: END-STAGE DISEASE\n'
+                'Disease: Diabetic Retinopathy - PROLIFERATIVE\n\n'
+                'What this means:\n'
+                '• Neovascularization (new abnormal vessel growth) is present\n'
+                '• Fragile new vessels are prone to severe bleeding\n'
+                '• High probability of vitreous hemorrhage\n'
+                '• Fibrous tissue growth can cause retinal detachment\n'
+                '• Extreme risk of permanent blindness\n\n'
+                '🚨 CRITICAL ACTIONS - EMERGENCY:\n'
+                '1. SEE A RETINA SPECIALIST IMMEDIATELY\n'
+                '2. Emergency laser surgery or vitrectomy is often required\n'
+                '3. Avoid ALL strenuous activity to prevent bleeding\n\n'
+                'WITHOUT IMMEDIATE SURGICAL INTERVENTION, BLINDNESS IS IMMINENT!'
             )
         }
     }

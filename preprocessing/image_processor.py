@@ -12,9 +12,8 @@ class ImageProcessor:
     """Image processing and preprocessing utilities"""
     
     def __init__(self):
-        # Must match the trained model's expected input size.
-        # The custom CNN in quick_train.py uses IMG_SIZE=128.
-        self.target_size = (128, 128)
+        # EfficientNetB3 uses 300x300
+        self.target_size = (300, 300)
         # Simple 0-1 rescaling (the CNN was trained with rescale=1./255, NOT ImageNet norm)
         self.pixel_mean = np.array([0.0, 0.0, 0.0])
         self.pixel_std = np.array([255.0, 255.0, 255.0])
@@ -30,18 +29,8 @@ class ImageProcessor:
         # 1. Resize
         image_resized = cv2.resize(image, self.target_size)
         
-        # 2. Enhance contrast using CLAHE
-        if len(image_resized.shape) == 3:
-            lab = cv2.cvtColor(image_resized, cv2.COLOR_RGB2LAB)
-            l, a, b = cv2.split(lab)
-            
-            clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
-            l = clahe.apply(l)
-            
-            image_enhanced = cv2.merge([l, a, b])
-            image_enhanced = cv2.cvtColor(image_enhanced, cv2.COLOR_LAB2RGB)
-        else:
-            image_enhanced = image_resized
+        # No CLAHE enhancement because the Kaggle model was trained on RAW images!
+        image_enhanced = image_resized
         
         # 3. Normalize: simple 0-1 rescaling to match training (rescale=1./255)
         image_normalized = image_enhanced.astype(np.float32) / 255.0
@@ -56,7 +45,7 @@ class ImageProcessor:
             heatmap = cv2.resize(heatmap, (original_image.shape[1], original_image.shape[0]))
         
         if len(heatmap.shape) == 2:
-            heatmap_color = cv2.applyColorMap(heatmap, cv2.COLORMAP_JET)
+            heatmap_color = cv2.applyColorMap(heatmap, cv2.COLORMAP_INFERNO)
         else:
             heatmap_color = heatmap
         

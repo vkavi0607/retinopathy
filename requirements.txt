@@ -4,8 +4,8 @@ Werkzeug==2.3.7
 Flask-CORS==4.0.0
 
 # Deep Learning & AI
-tensorflow==2.21.0
-numpy==1.24.3
+tensorflow>=2.15.0
+numpy>=1.26.0
 opencv-python>=4.8.0
 
 # Image Processing
